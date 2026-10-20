@@ -14,7 +14,7 @@
 
 export { MarketingAndPromotionsClient } from "./marketingAndPromotionsClient.js";
 export type { MarketingAndPromotionsConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   MarketingClient,
