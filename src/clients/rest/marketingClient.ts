@@ -99,6 +99,8 @@ import {
   getEmailReport,
   upsertVideoAdsPreferences,
   bulkUpsertVideoAdsPreferences,
+  getSellerPromotionalOffers,
+  activatePromotion,
   type BulkCreateAdsByInventoryReferenceData,
   type BulkCreateAdsByListingIdData,
   type BulkDeleteAdsByInventoryReferenceData,
@@ -181,6 +183,8 @@ import {
   type GetEmailReportData,
   type UpsertVideoAdsPreferencesData,
   type BulkUpsertVideoAdsPreferencesData,
+  type GetSellerPromotionalOffersData,
+  type ActivatePromotionData,
 } from "../../generated/marketing/index.js";
 
 /** Typed marketing REST wrapper. One method per operationId over the generated hey-api client. */
@@ -195,13 +199,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkCreateAdsByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -212,13 +216,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkCreateAdsByListingId({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -229,13 +233,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkDeleteAdsByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -246,13 +250,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkDeleteAdsByListingId({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -263,13 +267,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateAdsBidByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -280,13 +284,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateAdsBidByListingId({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -297,13 +301,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateAdsStatus({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -314,13 +318,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateAdsStatusByListingId({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -331,13 +335,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAds({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -348,13 +352,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createAdByListingId({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -365,13 +369,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createAdsByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -383,13 +387,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAd({
         client: this.client,
         throwOnError: true,
         path: { ad_id: adId, campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -400,12 +404,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteAd({
         client: this.client,
         throwOnError: true,
         path: { ad_id: adId, campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -416,13 +420,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteAdsByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -433,13 +437,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAdsByInventoryReference({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -451,13 +455,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateBid({
         client: this.client,
         throwOnError: true,
         path: { ad_id: adId, campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -468,13 +472,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAdGroups({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -485,13 +489,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createAdGroup({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -502,12 +506,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAdGroup({
         client: this.client,
         throwOnError: true,
         path: { ad_group_id: adGroupId, campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -519,13 +523,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateAdGroup({
         client: this.client,
         throwOnError: true,
         path: { ad_group_id: adGroupId, campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -537,13 +541,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       suggestBids({
         client: this.client,
         throwOnError: true,
         path: { ad_group_id: adGroupId, campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -555,13 +559,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       suggestKeywords({
         client: this.client,
         throwOnError: true,
         path: { ad_group_id: adGroupId, campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -572,13 +576,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       cloneCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -588,12 +592,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCampaigns({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -603,12 +607,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createCampaign({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -618,12 +622,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -633,12 +637,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -648,12 +652,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       endCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -663,12 +667,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       findCampaignByAdReference({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -678,12 +682,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCampaignByName({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -693,12 +697,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       pauseCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -708,12 +712,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       resumeCampaign({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -723,11 +727,11 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       suggestBudget({
         client: this.client,
         throwOnError: true,
-        headers: { ...this.headers(requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -738,13 +742,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       suggestItems({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -754,12 +758,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       suggestMaxCpc({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -770,13 +774,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateAdRateStrategy({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -787,13 +791,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateBiddingStrategy({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -804,13 +808,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateCampaignBudget({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -821,13 +825,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateCampaignIdentification({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -838,13 +842,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkCreateKeyword({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -855,13 +859,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateKeyword({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -872,13 +876,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getKeywords({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -889,13 +893,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createKeyword({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -906,12 +910,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getKeyword({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId, keyword_id: keywordId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -923,13 +927,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateKeyword({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId, keyword_id: keywordId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -939,12 +943,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkCreateNegativeKeyword({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -954,12 +958,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpdateNegativeKeyword({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -969,12 +973,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getNegativeKeywords({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -984,12 +988,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createNegativeKeyword({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -999,12 +1003,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getNegativeKeyword({
         client: this.client,
         throwOnError: true,
         path: { negative_keyword_id: negativeKeywordId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1015,13 +1019,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateNegativeKeyword({
         client: this.client,
         throwOnError: true,
         path: { negative_keyword_id: negativeKeywordId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1031,12 +1035,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReport({
         client: this.client,
         throwOnError: true,
         path: { report_id: reportId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1046,12 +1050,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReportMetadata({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1062,13 +1066,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReportMetadataForReportType({
         client: this.client,
         throwOnError: true,
         path: { report_type: reportType },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1078,12 +1082,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReportTasks({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1093,12 +1097,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createReportTask({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1108,12 +1112,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReportTask({
         client: this.client,
         throwOnError: true,
         path: { report_task_id: reportTaskId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1123,12 +1127,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteReportTask({
         client: this.client,
         throwOnError: true,
         path: { report_task_id: reportTaskId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1138,12 +1142,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createItemPriceMarkdownPromotion({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1153,12 +1157,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getItemPriceMarkdownPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1169,13 +1173,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateItemPriceMarkdownPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1185,12 +1189,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteItemPriceMarkdownPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1200,12 +1204,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createItemPromotion({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1215,12 +1219,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getItemPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1231,13 +1235,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateItemPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1247,12 +1251,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteItemPromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1263,13 +1267,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getListingSet({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1279,12 +1283,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPromotions({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1294,12 +1298,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       pausePromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1309,12 +1313,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       resumePromotion({
         client: this.client,
         throwOnError: true,
         path: { promotion_id: promotionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1324,12 +1328,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPromotionReports({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1339,12 +1343,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPromotionSummaryReport({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1354,12 +1358,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getEmailCampaigns({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1370,12 +1374,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createEmailCampaign({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -1385,12 +1389,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getEmailCampaign({
         client: this.client,
         throwOnError: true,
         path: { email_campaign_id: emailCampaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1401,13 +1405,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateEmailCampaign({
         client: this.client,
         throwOnError: true,
         path: { email_campaign_id: emailCampaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1417,12 +1421,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteEmailCampaign({
         client: this.client,
         throwOnError: true,
         path: { email_campaign_id: emailCampaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1432,12 +1436,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAudiences({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1447,12 +1451,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getEmailPreview({
         client: this.client,
         throwOnError: true,
         path: { email_campaign_id: emailCampaignId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1462,12 +1466,12 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getEmailReport({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -1478,13 +1482,13 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       upsertVideoAdsPreferences({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -1495,13 +1499,45 @@ export class MarketingClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkUpsertVideoAdsPreferences({
         client: this.client,
         throwOnError: true,
         path: { campaign_id: campaignId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
+      })
+    );
+  }
+
+  async getSellerPromotionalOffers(
+    xEbayCMarketplaceId: NonNullable<GetSellerPromotionalOffersData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
+    acceptLanguage?: NonNullable<GetSellerPromotionalOffersData["headers"]>["Accept-Language"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(() =>
+      getSellerPromotionalOffers({
+        client: this.client,
+        throwOnError: true,
+        headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId, ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+      })
+    );
+  }
+
+  async activatePromotion(
+    body: ActivatePromotionData["body"],
+    xEbayCMarketplaceId: NonNullable<ActivatePromotionData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
+    acceptLanguage?: NonNullable<ActivatePromotionData["headers"]>["Accept-Language"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(() =>
+      activatePromotion({
+        client: this.client,
+        throwOnError: true,
+        body,
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId, ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
