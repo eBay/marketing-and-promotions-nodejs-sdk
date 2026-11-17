@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { MarketingAndPromotionsConfiguration } from "../../configuration/marketingAndPromotionsConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/marketing/client/index.js";
+import {
   bulkCreateAdsByInventoryReference,
   bulkCreateAdsByListingId,
   bulkDeleteAdsByInventoryReference,
@@ -188,9 +193,10 @@ import {
 } from "../../generated/marketing/index.js";
 
 /** Typed marketing REST wrapper. One method per operationId over the generated hey-api client. */
-export class MarketingClient extends GeneratedRestClient {
+export class MarketingClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: MarketingAndPromotionsConfiguration, auth: KiotaAuthProvider) {
-    super(config.marketingBaseUrl ?? "https://api.ebay.com/sell/marketing/v1", auth, config);
+    const baseUrl = config.marketingBaseUrl ?? "https://api.ebay.com/sell/marketing/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async bulkCreateAdsByInventoryReference(

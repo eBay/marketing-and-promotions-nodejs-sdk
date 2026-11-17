@@ -17,14 +17,20 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { MarketingAndPromotionsConfiguration } from "../../configuration/marketingAndPromotionsConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/recommendation/client/index.js";
+import {
   findListingRecommendations,
   type FindListingRecommendationsData,
 } from "../../generated/recommendation/index.js";
 
 /** Typed recommendation REST wrapper. One method per operationId over the generated hey-api client. */
-export class RecommendationClient extends GeneratedRestClient {
+export class RecommendationClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: MarketingAndPromotionsConfiguration, auth: KiotaAuthProvider) {
-    super(config.recommendationBaseUrl ?? "https://api.ebay.com/sell/recommendation/v1", auth, config);
+    const baseUrl = config.recommendationBaseUrl ?? "https://api.ebay.com/sell/recommendation/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async findListingRecommendations(
